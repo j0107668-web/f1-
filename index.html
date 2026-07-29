@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>HandsOn F1 — 손으로 모는 레이싱</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- 렌더 캔버스 -->
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="gauge">
+        <div class="speed"><span id="speed">0</span><small>KM/H</small></div>
+        <div class="rpm"><div id="rpmbar"></div></div>
+      </div>
+      <div class="timing">
+        <div class="row"><label>LAP</label><b id="lap">1</b></div>
+        <div class="row"><label>TIME</label><b id="time">0:00.000</b></div>
+        <div class="row best"><label>BEST</label><b id="best">--:--.---</b></div>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div id="steerwrap">
+        <div id="steerneedle"></div>
+      </div>
+      <div id="drs" class="off">DRS</div>
+    </div>
+  </div>
+
+  <!-- 웹캠 미리보기 -->
+  <div id="camwrap" class="hidden">
+    <video id="cam" playsinline muted></video>
+    <canvas id="camoverlay"></canvas>
+    <div id="handhint">두 손으로 핸들을 잡으세요</div>
+  </div>
+
+  <!-- 시작 / 로딩 오버레이 -->
+  <div id="overlay">
+    <div class="panel">
+      <h1>HANDS<span>ON</span> F1</h1>
+      <p class="tag">웹캠에 비친 <b>손동작</b>으로 F1 머신을 조종하세요</p>
+
+      <div class="howto">
+        <div class="card">
+          <div class="ico">🖐️🖐️</div>
+          <h3>핸들링</h3>
+          <p>두 손을 핸들처럼 잡고 <b>기울이면</b> 그 방향으로 코너링</p>
+        </div>
+        <div class="card">
+          <div class="ico">⬇️🖐️</div>
+          <h3>브레이크</h3>
+          <p>두 손을 <b>아래로 내리면</b> 감속. 잡고만 있으면 자동 <b>가속</b></p>
+        </div>
+        <div class="card">
+          <div class="ico">☝️</div>
+          <h3>한 손 모드</h3>
+          <p>한 손이면 손의 <b>좌우 위치</b>로 조향, <b>주먹</b>으로 브레이크</p>
+        </div>
+      </div>
+
+      <button id="startbtn">웹캠 켜고 시작</button>
+      <p id="status">시작을 누르면 카메라 권한을 요청합니다.</p>
+      <p class="fine">영상은 브라우저 안에서만 처리되며 어디에도 전송되지 않습니다.</p>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
